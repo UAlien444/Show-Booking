@@ -17,7 +17,7 @@ const syncUserCreation = inngest.createFunction(
       _id: id,
       picture: image_url,
     };
-    const user = await User.create({ ...userData });
+    await User.create({ ...userData });
   }
 );
 
@@ -26,7 +26,7 @@ const syncUserDeletion = inngest.createFunction(
   async ({ event }) => {
     const { id } = event.data;
 
-    const user = await User.findByIdAndDelete(id);
+    await User.findByIdAndDelete(id);
   }
 );
 
@@ -41,7 +41,7 @@ const syncUserUpdation = inngest.createFunction(
       _id: id,
       picture: image_url,
     };
-    const user = await User.findByIdAndUpdate(id, { ...userData });
+    await User.findByIdAndUpdate(id, { ...userData });
   }
 );
 
